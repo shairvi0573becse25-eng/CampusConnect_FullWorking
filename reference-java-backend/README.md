@@ -1,0 +1,1 @@
+Original command-line Java/JDBC backend source supplied with the project. The deployed website uses the integrated Express API in ../server/server.js; this folder is retained for reference.
