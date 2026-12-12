@@ -9,14 +9,24 @@ import { fileURLToPath } from 'url';
 dotenv.config();
 const app = express();
 app.use(express.json({limit:'1mb'}));
+
 const pool = mysql.createPool({
   host: process.env.DB_HOST || '127.0.0.1',
   port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'campus_events_planner',
-  waitForConnections: true, connectionLimit: 10, dateStrings: true
+  waitForConnections: true,
+  connectionLimit: 10,
+  dateStrings: true,
+  ssl: process.env.DB_SSL_CA
+    ? {
+        ca: process.env.DB_SSL_CA,
+        rejectUnauthorized: true
+      }
+    : undefined
 });
+
 const tokenSecret = process.env.JWT_SECRET || 'change-this-secret-before-deploying';
 const asyncRoute = fn => (req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const auth = asyncRoute(async(req,res,next)=>{
